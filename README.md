@@ -1,51 +1,70 @@
-# AlakheBiz App — SaaS Business Management
+# AlakheBiz — Multi-Tenant Business Management SaaS
 
-Quotes · Invoices · Customers · Inventory — multi-tenant SaaS for small businesses.
-Built by **SakhySisa IT Solutions** · 082 294 2066 · info@sakhysisa-it.co.za
+> Firebase-powered multi-tenant SaaS platform for South African SMEs — invoicing, quotes, client management and business analytics.
 
-## What changed from the old KhulaBiz build
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
+![Firebase](https://img.shields.io/badge/Firebase-FFCA28?style=flat&logo=firebase&logoColor=black)
+![SaaS](https://img.shields.io/badge/Architecture-Multi--Tenant_SaaS-blue?style=flat)
 
-The old build was a single-tenant demo (hardcoded login, one shared localStorage blob, "Mpingaz" branding baked into invoices and messages). This version is a real SaaS:
+## 📋 Overview
+AlakheBiz is a fully multi-tenant SaaS platform where each business gets isolated data, their own login and a 14-day free trial. Built with Firebase Auth + Firestore for per-tenant data isolation, with a dual-mode architecture supporting both live Firebase and localStorage demo mode.
 
-- **Multi-tenant** — every business signs up with its own account. In live mode, data is isolated per business in Firestore (`businesses/{uid}/...`) and locked down by security rules. In demo mode, each account even gets its own local data.
-- **Real authentication** — Firebase Auth email/password with signup, friendly error messages, and a 14-day trial stamped on every new business.
-- **Business Settings page** — each tenant sets their own name, logo, address, VAT number, default VAT %, banking details, and invoice footer note. All of it flows onto their invoices, quote printouts, WhatsApp messages, and emails automatically.
-- **Dual mode** — leave `js/firebase-config.js` empty and the whole app runs offline in demo mode (perfect for client demos). Fill in the config and the same code runs live on Firebase. No other changes needed.
-- **Cleanups** — `invoice.html` renamed to `invoices.html`, broken table tag fixed, sidebar order fixed and Settings added, sidebar now shows the business name and plan/trial status.
+## ✨ Features
 
-## Demo mode (works right now, no setup)
+### Core Business Tools
+- 📄 Professional quote builder with VAT toggle (15%)
+- 🧾 Invoice generation with PDF export
+- 👥 Client management with contact history
+- 📦 Product/service catalogue with pricing
+- 💰 Payment tracking and revenue dashboard
 
-1. Upload the folder to cPanel (or open locally).
-2. Open `login.html`.
-3. Log in with `demo@alakhebiz.co.za` / `demo123`, or click **Create Business Account** — demo signups work fully offline, each with isolated data.
+### SaaS Infrastructure
+- 🏢 Multi-tenant architecture — full data isolation per business
+- 🔐 Firebase Auth with email/password + Google Sign-In
+- ⏱ 14-day free trial with automatic expiry
+- ⚙️ Business Settings page (flows into all invoices/quotes)
+- 🔄 Demo mode via localStorage (no Firebase needed)
 
-A "DEMO MODE" badge shows bottom-left so clients know data is browser-only.
+### Analytics
+- 📊 Revenue charts and KPI dashboard
+- 📈 Quote-to-invoice conversion tracking
+- 🗓 Monthly revenue trends
 
-## Going live (SaaS mode)
+## 🛠 Tech Stack
+| Layer | Technology |
+|---|---|
+| Frontend | HTML5, CSS3, Vanilla JavaScript |
+| Auth | Firebase Authentication |
+| Database | Cloud Firestore (per-tenant isolation) |
+| Storage | Firebase Storage |
+| Demo Mode | localStorage fallback |
+| PDF | Browser print-to-PDF |
 
-1. [console.firebase.google.com](https://console.firebase.google.com) → **Add project** (e.g. `alakhebiz-app`).
-2. **Build → Authentication → Sign-in method → Email/Password → Enable**.
-3. **Build → Firestore Database → Create database** (production mode, region `europe-west1` or closest).
-4. **Firestore → Rules** → paste the contents of `firestore.rules` → Publish.
-5. **Project settings → Your apps → Web (</>)** → register the app → copy the config values into `js/firebase-config.js`.
-6. Re-upload `js/firebase-config.js` to cPanel. Done — signup on the login page now creates real, isolated business accounts.
-
-Firebase's free Spark plan comfortably covers early customers (50K reads/20K writes per day).
-
-## Data structure (live mode)
-
+## 🏗 Architecture
 ```
-businesses/{uid}                  ← business profile + settings (one doc)
-businesses/{uid}/appData/customers   { items: [...] }
-businesses/{uid}/appData/quotes      { items: [...] }
-businesses/{uid}/appData/invoices    { items: [...] }
-businesses/{uid}/appData/inventory   { items: [...] }
+Firebase Auth
+    ↓
+Per-tenant Firestore path: /tenants/{uid}/...
+    ↓
+├── /clients
+├── /quotes
+├── /invoices
+└── /products
+
+Demo mode: identical structure in localStorage
+Toggle: firebase-config.js → DEMO_MODE
 ```
 
-Each collection is stored as one document holding an items array — simple, cheap on reads, and mirrors the app's data flow. Fine for SMB volumes (a 1MB doc holds thousands of invoices). If a client ever outgrows it, that collection can be split into per-record docs without touching the UI.
+## 📦 Installation
+```bash
+git clone https://github.com/SakhyN/alakhebiz-business-system.git
+cd alakhebiz-business-system
+# Demo mode works immediately — open index.html
+# For live mode: add Firebase config to firebase-config.js
+```
 
-## Selling it
+## 🎯 Target Market
+South African small businesses needing affordable invoicing and business management without expensive monthly subscriptions.
 
-- **Trial**: every signup gets 14 days free (shown in sidebar + Settings).
-- **Upgrades**: the Settings page points customers to SakhySisa IT Solutions to subscribe — you control billing manually for now (EFT/invoice), no payment gateway needed for v1.
-- To mark a customer as paid up: in Firebase console, open their `businesses/{uid}` doc and set `plan` to `"Starter"` or `"Pro"`.
+## 📄 License
+MIT © 2026 Sakumzi Ngqobe — SakhySisa IT Solutions
