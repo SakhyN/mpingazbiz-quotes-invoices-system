@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlakheBiz | Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <h2>Alakhe<span class="brand-accent">Biz</span></h2>
+      <p class="sidebar-tagline" id="sidebarBizName">Business OS</p>
+      <p class="sidebar-tagline" id="sidebarPlan" style="font-size:11px; opacity:.8;"></p>
+      <a href="dashboard.html" class="active">Dashboard</a>
+      <a href="customers.html">Customers</a>
+      <a href="quotes.html">Quotes</a>
+      <a href="invoices.html">Invoices</a>
+      <a href="inventory.html">Inventory</a>
+      <a href="settings.html">Settings</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </aside>
+
+    <main class="main-content">
+      <div class="topbar">
+        <div>
+          <div class="page-title">Dashboard</div>
+          <p style="color: var(--muted); margin-top: 6px;">Your business performance at a glance</p>
+        </div>
+        <button class="btn btn-primary" onclick="window.location.href='quotes.html'">+ New Quote</button>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <h3>Total Customers</h3>
+          <small style="color: var(--muted);">All registered clients</small>
+          <p id="dashTotalCustomers">0</p>
+        </div>
+        <div class="card">
+          <h3>Total Quotes</h3>
+          <small style="color: var(--muted);">All created quotes</small>
+          <p id="dashTotalQuotes">0</p>
+        </div>
+        <div class="card">
+          <h3>Total Invoices</h3>
+          <small style="color: var(--muted);">All billed work</small>
+          <p id="dashTotalInvoices">0</p>
+        </div>
+        <div class="card">
+          <h3>Paid Revenue</h3>
+          <small style="color: var(--muted);">Money collected</small>
+          <p id="dashPaidRevenue">R0</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3 style="margin-bottom: 16px;">Recent Quotes</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Quote No</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr>
+            </thead>
+            <tbody id="recentQuotesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3 style="margin-bottom: 16px;">Recent Invoices</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Invoice No</th><th>Customer</th><th>Date</th><th>Total</th><th>Status</th></tr>
+            </thead>
+            <tbody id="recentInvoicesBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="section">
+          <h3 style="margin-bottom: 16px;">Quick Actions</h3>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <button class="btn btn-primary" onclick="window.location.href='customers.html'">+ Add Customer</button>
+            <button class="btn btn-success" onclick="window.location.href='quotes.html'">+ Create Quote</button>
+            <button class="btn btn-primary" onclick="window.location.href='inventory.html'">View Inventory</button>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3 style="margin-bottom: 16px;">Business Summary</h3>
+          <p style="margin-bottom: 10px;">Pending Quotes: <strong id="pendingQuotesCount">0</strong></p>
+          <p style="margin-bottom: 10px;">Approved Quotes: <strong id="approvedQuotesCount">0</strong></p>
+          <p style="margin-bottom: 10px;">Declined Quotes: <strong id="declinedQuotesCount">0</strong></p>
+          <p style="margin-bottom: 10px;">Pending Invoices: <strong id="pendingInvoicesCount">0</strong></p>
+          <p style="margin-bottom: 10px;">Paid Invoices: <strong id="paidInvoicesCount">0</strong></p>
+          <p>Outstanding Amount: <strong id="outstandingAmount">R0</strong></p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>

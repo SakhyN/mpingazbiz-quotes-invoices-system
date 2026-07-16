@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AlakheBiz | Invoice View</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- html2pdf.js for PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" integrity="sha512-GsLlZN/3F2ErC5ifS5QtgpiJtWd43JWSuIgh7mbzZ8zBps+dvLusV+eNQATqgA/HdeKFVgA5v3S/cIrLF7QnIg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <h2>Alakhe<span class="brand-accent">Biz</span></h2>
+      <p class="sidebar-tagline" id="sidebarBizName">Business OS</p>
+      <p class="sidebar-tagline" id="sidebarPlan" style="font-size:11px; opacity:.8;"></p>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="customers.html">Customers</a>
+      <a href="quotes.html">Quotes</a>
+      <a href="invoices.html" class="active">Invoices</a>
+      <a href="inventory.html">Inventory</a>
+      <a href="settings.html">Settings</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </aside>
+
+    <main class="main-content">
+      <div class="topbar">
+        <div>
+          <div class="page-title">Invoice Preview</div>
+          <p style="color: var(--muted); margin-top: 6px;">View, print, or download invoice</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="window.location.href='invoices.html'">← Back</button>
+          <button class="btn btn-secondary" id="emailInvoiceBtn">📧 Email</button>
+          <button class="btn btn-success" id="whatsappBtn">💬 WhatsApp</button>
+          <button class="btn btn-success" id="printBtn">🖨️ Print</button>
+          <button class="btn btn-primary" id="pdfBtn">📄 Download PDF</button>
+          <button class="btn btn-success" id="markPaidBtn">✅ Mark as Paid</button>
+        </div>
+      </div>
+
+      <div class="section" id="invoicePreviewCard">
+        <div id="invoiceContent">
+          <div style="display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; margin-bottom:20px;">
+            <div>
+              <img id="viewBizLogo" alt="Logo" style="height:50px; margin-bottom:10px; display:none;" />
+              <h2 id="viewBizName" style="margin-bottom:6px;">My Business</h2>
+              <div style="margin-top:10px; font-size:14px; color: var(--muted);">
+                <p id="viewBizAddress"></p>
+                <p id="viewBizPhone"></p>
+                <p id="viewBizEmail"></p>
+                <p id="viewBizVatNo"></p>
+              </div>
+            </div>
+            <div style="text-align:right;">
+              <h3 id="viewInvoiceNo">INV-000</h3>
+              <p style="color: var(--muted);">Invoice Date: <span id="viewInvoiceDate">-</span></p>
+              <p style="color: var(--muted);">Quote No: <span id="viewQuoteNo">-</span></p>
+              <p style="color: var(--muted);">Status: <span id="viewInvoiceStatus" class="status-badge"></span></p>
+            </div>
+          </div>
+
+          <div style="margin-bottom:28px; padding-top:10px;">
+            <h3 style="margin-bottom:8px;">Bill To</h3>
+            <div style="font-size:15px;">
+              <p id="viewCustomerName"><strong>-</strong></p>
+              <p id="viewCustomerEmail" style="color: var(--muted);"></p>
+              <p id="viewCustomerPhone" style="color: var(--muted);"></p>
+              <p id="viewEventDate" style="color: var(--muted); margin-top:6px;"></p>
+            </div>
+          </div>
+
+          <div class="table-wrap" style="margin-bottom:24px;">
+            <table>
+              <thead>
+                <tr><th>Item</th><th>Price</th><th>Qty</th><th>Total</th></tr>
+              </thead>
+              <tbody id="viewInvoiceItemsBody"></tbody>
+            </table>
+          </div>
+
+          <div class="invoice-totals" style="max-width:420px; margin-left:auto;">
+            <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border);">
+              <strong>Subtotal</strong> <span id="viewSubtotal">R0</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border);">
+              <strong>VAT</strong> <span id="viewVat">R0</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; padding:10px 0; border-bottom:1px solid var(--border);">
+              <strong>Discount</strong> <span id="viewDiscount">R0</span>
+            </div>
+            <div style="display:flex; justify-content:space-between; padding:14px 0; font-size:18px;">
+              <strong>Grand Total</strong> <strong id="viewGrandTotal">R0</strong>
+            </div>
+          </div>
+
+          <div id="viewBankingBlock" style="margin-top:28px; padding-top:16px; border-top:1px solid var(--border); font-size:14px; display:none;">
+            <h3 style="margin-bottom:8px;">Banking Details</h3>
+            <p id="viewBankName" style="color: var(--muted);"></p>
+            <p id="viewBankAccount" style="color: var(--muted);"></p>
+            <p id="viewBankBranch" style="color: var(--muted);"></p>
+          </div>
+
+          <p id="viewInvoiceNote" style="margin-top:24px; text-align:center; color: var(--muted); font-style:italic;"></p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/invoice-view.js"></script>
+</body>
+</html>

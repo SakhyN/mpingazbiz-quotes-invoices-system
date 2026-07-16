@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlakheBiz | Settings</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <h2>Alakhe<span class="brand-accent">Biz</span></h2>
+      <p class="sidebar-tagline" id="sidebarBizName">Business OS</p>
+      <p class="sidebar-tagline" id="sidebarPlan" style="font-size:11px; opacity:.8;"></p>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="customers.html">Customers</a>
+      <a href="quotes.html">Quotes</a>
+      <a href="invoices.html">Invoices</a>
+      <a href="inventory.html">Inventory</a>
+      <a href="settings.html" class="active">Settings</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </aside>
+
+    <main class="main-content">
+      <div class="topbar">
+        <div>
+          <div class="page-title">Business Settings</div>
+          <p style="color: var(--muted); margin-top: 6px;">Your details appear on quotes, invoices, and messages</p>
+        </div>
+        <button class="btn btn-success" id="saveSettingsBtn">💾 Save Settings</button>
+      </div>
+
+      <div class="card-grid">
+        <div class="section">
+          <h3 style="margin-bottom: 16px;">Business Profile</h3>
+          <div class="form-group">
+            <label>Business Name</label>
+            <input type="text" id="setBizName" placeholder="e.g. Sisonke Trading (Pty) Ltd" />
+          </div>
+          <div class="form-group">
+            <label>Owner / Contact Person</label>
+            <input type="text" id="setOwnerName" placeholder="Full name" />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="setEmail" placeholder="info@business.co.za" />
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="text" id="setPhone" placeholder="082 000 0000" />
+          </div>
+          <div class="form-group">
+            <label>Address</label>
+            <input type="text" id="setAddress" placeholder="Street, City, Province" />
+          </div>
+        </div>
+
+        <div class="section">
+          <h3 style="margin-bottom: 16px;">Invoicing & VAT</h3>
+          <div class="form-group">
+            <label>VAT Number (optional)</label>
+            <input type="text" id="setVatNumber" placeholder="4XXXXXXXXX" />
+          </div>
+          <div class="form-group">
+            <label>Default VAT %</label>
+            <input type="number" id="setVatPercent" min="0" max="100" step="0.5" placeholder="15" />
+          </div>
+          <div class="form-group">
+            <label>Invoice Footer Note</label>
+            <input type="text" id="setInvoiceNote" placeholder="Thank you for your business." />
+          </div>
+          <div class="form-group">
+            <label>Business Logo (shows on invoices)</label>
+            <input type="file" id="setLogoFile" accept="image/*" />
+            <div id="logoPreviewWrap" style="margin-top:10px; display:none;">
+              <img id="logoPreview" alt="Logo preview" style="height:50px; border-radius:8px;" />
+              <button type="button" class="btn btn-danger" id="removeLogoBtn" style="margin-left:10px; padding:6px 12px; font-size:12px;">Remove</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="section">
+          <h3 style="margin-bottom: 16px;">Banking Details (shown on invoices)</h3>
+          <div class="form-group">
+            <label>Bank Name</label>
+            <input type="text" id="setBankName" placeholder="e.g. FNB / Capitec / Standard Bank" />
+          </div>
+          <div class="form-group">
+            <label>Account Number</label>
+            <input type="text" id="setBankAccount" placeholder="Account number" />
+          </div>
+          <div class="form-group">
+            <label>Branch Code</label>
+            <input type="text" id="setBankBranch" placeholder="Branch code" />
+          </div>
+        </div>
+
+        <div class="section">
+          <h3 style="margin-bottom: 16px;">Subscription</h3>
+          <p style="margin-bottom: 10px;">Plan: <strong id="planLabel">Trial</strong></p>
+          <p style="margin-bottom: 10px; color: var(--muted);" id="trialLabel"></p>
+          <p style="color: var(--muted); font-size: 13px;">
+            To upgrade or renew your AlakheBiz subscription, contact
+            <strong>SakhySisa IT Solutions</strong> — 082 294 2066 · info@sakhysisa-it.co.za
+          </p>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

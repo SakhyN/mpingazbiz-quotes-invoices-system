@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AlakheBiz | Quotes</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <h2>Alakhe<span class="brand-accent">Biz</span></h2>
+      <p class="sidebar-tagline" id="sidebarBizName">Business OS</p>
+      <p class="sidebar-tagline" id="sidebarPlan" style="font-size:11px; opacity:.8;"></p>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="customers.html">Customers</a>
+      <a href="quotes.html" class="active">Quotes</a>
+      <a href="invoices.html">Invoices</a>
+      <a href="inventory.html">Inventory</a>
+      <a href="settings.html">Settings</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </aside>
+
+    <main class="main-content">
+      <div class="topbar">
+        <div class="page-title">Create Quote</div>
+        <div style="display: flex; gap: 12px;">
+          <button class="btn btn-secondary" id="printQuoteBtn">🖨️ Print</button>
+          <button class="btn btn-secondary" id="emailQuoteBtn">📧 Email</button>
+          <button class="btn btn-success" id="saveQuoteBtn">Save Quote</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Quote Details</h3>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:16px; margin-top:16px;">
+          <div class="form-group">
+            <label>Customer</label>
+            <select id="quoteCustomer">
+              <option value="">Select Customer</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Quote Date</label>
+            <input type="date" id="quoteDate" />
+          </div>
+          <div class="form-group">
+            <label>Event Date</label>
+            <input type="date" id="eventDate" />
+          </div>
+          <div class="form-group">
+            <label>Status</label>
+            <select id="quoteStatus">
+              <option>Pending</option>
+              <option>Approved</option>
+              <option>Declined</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Add Items</h3>
+        <div style="display:grid; grid-template-columns: 2fr 1fr 1fr auto; gap:12px; margin-top:16px; align-items:end;">
+          <div class="form-group">
+            <label>Item</label>
+            <select id="itemName">
+              <option value="">Select Item</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Price</label>
+            <input type="number" id="itemPrice" placeholder="0" />
+          </div>
+          <div class="form-group">
+            <label>Qty</label>
+            <input type="number" id="itemQty" placeholder="1" value="1" />
+          </div>
+          <button class="btn btn-primary" id="addItemBtn" type="button">Add</button>
+        </div>
+
+        <div class="table-wrap" style="margin-top:20px;">
+          <table>
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Price</th>
+                <th>Qty</th>
+                <th>Total</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="quoteItemsBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Totals</h3>
+        <div style="max-width:400px; margin-top:16px;">
+          <div class="form-group">
+            <label>Subtotal</label>
+            <input type="text" id="subtotal" value="R0" readonly />
+          </div>
+          <div class="form-group">
+            <label>VAT (%)</label>
+            <input type="number" id="vatPercent" placeholder="15" value="15" />
+          </div>
+          <div class="form-group">
+            <label>Discount (%)</label>
+            <input type="number" id="discountPercent" placeholder="0" value="0" />
+          </div>
+          <div class="form-group">
+            <label><strong>Grand Total</strong></label>
+            <input type="text" id="grandTotal" value="R0" readonly />
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Saved Quotes</h3>
+        <div style="margin-bottom: 16px;">
+          <input type="text" id="searchQuotes" placeholder="🔍 Search by quote # or customer..." style="padding: 8px; width: 100%; max-width: 300px;">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Quote No</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="savedQuotesBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/quotes.js"></script>
+</body>
+</html>

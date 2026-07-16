@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AlakheBiz | Customers</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <h2>Alakhe<span class="brand-accent">Biz</span></h2>
+      <p class="sidebar-tagline" id="sidebarBizName">Business OS</p>
+      <p class="sidebar-tagline" id="sidebarPlan" style="font-size:11px; opacity:.8;"></p>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="customers.html" class="active">Customers</a>
+      <a href="quotes.html">Quotes</a>
+      <a href="invoices.html">Invoices</a>
+      <a href="inventory.html">Inventory</a>
+      <a href="settings.html">Settings</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </aside>
+
+    <main class="main-content">
+      <div class="topbar">
+        <div class="page-title">Customers</div>
+        <div style="display: flex; gap: 12px;">
+          <button class="btn btn-secondary" id="printCustomersBtn">🖨️ Print List</button>
+          <button class="btn btn-primary" id="addCustomerBtn">+ Add Customer</button>
+        </div>
+      </div>
+
+      <div class="section" id="customerFormSection" style="display:none;">
+        <h3 style="margin-bottom:16px;" id="formTitle">Add Customer</h3>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:16px;">
+          <div class="form-group">
+            <label>Name *</label>
+            <input type="text" id="customerName" placeholder="Enter name" />
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" id="customerPhone" placeholder="Enter phone" />
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="customerEmail" placeholder="Enter email" />
+          </div>
+          <div class="form-group">
+            <label>Type</label>
+            <select id="customerType">
+              <option value="Business">Business</option>
+              <option value="Personal">Personal</option>
+            </select>
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; margin-top:10px;">
+          <button class="btn btn-success" id="saveCustomerBtn" type="button">Save Customer</button>
+          <button class="btn btn-danger" id="cancelCustomerBtn" type="button">Cancel</button>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <h3>Total Customers</h3>
+          <p id="totalCustomers">0</p>
+        </div>
+        <div class="card">
+          <h3>Business Clients</h3>
+          <p id="businessCustomers">0</p>
+        </div>
+        <div class="card">
+          <h3>Personal Clients</h3>
+          <p id="personalCustomers">0</p>
+        </div>
+      </div>
+
+      <div class="section">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
+          <h3 style="margin:0;">Customer List</h3>
+          <div style="width:100%; max-width:320px;">
+            <input type="text" id="searchCustomer" placeholder="🔍 Search by name, phone, or email..." />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Name</th><th>Phone</th><th>Email</th><th>Type</th><th>Actions</th></tr>
+            </thead>
+            <tbody id="customerTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/customers.js"></script>
+</body>
+</html>

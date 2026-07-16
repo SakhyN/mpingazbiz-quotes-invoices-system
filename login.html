@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AlakheBiz | Login</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    body {
+      background: linear-gradient(135deg, #111827, #1f2937);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .login-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--white);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 32px;
+    }
+    .login-logo { text-align: center; margin-bottom: 20px; }
+    .login-logo h1 { color: var(--dark); font-size: 30px; margin-bottom: 6px; }
+    .login-logo span { color: var(--primary); }
+    .login-logo p { color: var(--muted); font-size: 14px; }
+    .login-card .btn { width: 100%; padding: 12px; font-size: 15px; }
+    .login-footer { text-align: center; margin-top: 18px; color: var(--muted); font-size: 13px; }
+    .login-footer a { color: var(--primary); text-decoration: none; font-weight: 600; }
+    .error-message {
+      background: #fee2e2; color: #991b1b; padding: 12px;
+      border-radius: 12px; margin-bottom: 16px; font-size: 13px; display: none;
+    }
+    .success-message {
+      background: #dcfce7; color: #166534; padding: 12px;
+      border-radius: 12px; margin-bottom: 16px; font-size: 13px; display: none;
+    }
+    .checkbox-group { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .checkbox-group label { margin-bottom: 0; font-weight: normal; cursor: pointer; }
+    .checkbox-group input { width: auto; margin: 0; cursor: pointer; }
+    .demo-hint {
+      background: #f1f5f9; border-radius: 12px; padding: 12px;
+      margin-bottom: 20px; font-size: 12px; color: #475569; text-align: center;
+    }
+    .demo-hint strong { color: var(--primary-dark); }
+    .auth-tabs {
+      display: flex; gap: 8px; margin-bottom: 20px;
+      background: #f1f5f9; border-radius: 12px; padding: 6px;
+    }
+    .auth-tabs button {
+      flex: 1; border: none; background: transparent; padding: 10px;
+      border-radius: 8px; font-weight: 600; color: var(--muted);
+      cursor: pointer; font-size: 14px;
+    }
+    .auth-tabs button.active { background: var(--white); color: var(--primary-dark); box-shadow: 0 2px 6px rgba(0,0,0,.08); }
+    .auth-panel { display: none; }
+    .auth-panel.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <div class="login-card">
+    <div class="login-logo">
+      <h1>Alakhe<span class="brand-accent">Biz</span></h1>
+      <p>Quotes · Invoices · Customers · Inventory — in one app</p>
+    </div>
+
+    <div class="demo-hint" id="demoHint">
+      🧪 Demo mode — try <strong>demo@alakhebiz.co.za</strong> / <strong>demo123</strong> or create your own account
+    </div>
+
+    <div class="auth-tabs">
+      <button type="button" id="tabLogin" class="active">Login</button>
+      <button type="button" id="tabSignup">Create Business Account</button>
+    </div>
+
+    <div class="error-message" id="loginError"></div>
+    <div class="success-message" id="loginSuccess"></div>
+
+    <!-- LOGIN -->
+    <form id="loginForm" class="auth-panel active">
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="loginEmail" placeholder="you@business.co.za" required />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" required />
+      </div>
+      <div class="checkbox-group">
+        <input type="checkbox" id="rememberMe" />
+        <label for="rememberMe">Remember me</label>
+      </div>
+      <button type="submit" class="btn btn-primary" id="loginBtn">Login</button>
+    </form>
+
+    <!-- SIGN UP -->
+    <form id="signupForm" class="auth-panel">
+      <div class="form-group">
+        <label>Business Name</label>
+        <input type="text" id="signupBizName" placeholder="e.g. Sisonke Trading (Pty) Ltd" required />
+      </div>
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" id="signupOwnerName" placeholder="Full name" required />
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="signupEmail" placeholder="you@business.co.za" required />
+      </div>
+      <div class="form-group">
+        <label>Password (min 6 characters)</label>
+        <input type="password" id="signupPassword" placeholder="••••••••" minlength="6" required />
+      </div>
+      <button type="submit" class="btn btn-success" id="signupBtn">Start 14-Day Free Trial</button>
+      <p style="text-align:center; color: var(--muted); font-size: 12px; margin-top: 10px;">
+        No card required. Your business data is private to your account.
+      </p>
+    </form>
+
+    <div class="login-footer">
+      Powered by <a href="https://sakhysisa-it.co.za" target="_blank" rel="noopener">SakhySisa IT Solutions</a>
+    </div>
+  </div>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>

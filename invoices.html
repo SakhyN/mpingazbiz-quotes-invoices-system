@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AlakheBiz | Invoices</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <h2>Alakhe<span class="brand-accent">Biz</span></h2>
+      <p class="sidebar-tagline" id="sidebarBizName">Business OS</p>
+      <p class="sidebar-tagline" id="sidebarPlan" style="font-size:11px; opacity:.8;"></p>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="customers.html">Customers</a>
+      <a href="quotes.html">Quotes</a>
+      <a href="invoices.html" class="active">Invoices</a>
+      <a href="inventory.html">Inventory</a>
+      <a href="settings.html">Settings</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </aside>
+
+    <main class="main-content">
+      <div class="topbar">
+        <div class="page-title">Invoices</div>
+        <div style="display: flex; gap: 12px;">
+          <button class="btn btn-secondary" id="printInvoiceListBtn">🖨️ Print List</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <h3>Invoice List</h3>
+        <div style="margin-bottom: 16px;">
+          <input type="text" id="searchInvoices" placeholder="🔍 Search by invoice #, quote #, or customer..." style="padding: 8px; width: 100%; max-width: 300px;">
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Invoice No</th>
+                <th>Quote No</th>
+                <th>Customer</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="invoiceTableBody"></tbody>
+           </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/invoices.js"></script>
+</body>
+</html>

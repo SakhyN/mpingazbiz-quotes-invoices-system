@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AlakheBiz | Inventory</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <h2>Alakhe<span class="brand-accent">Biz</span></h2>
+      <p class="sidebar-tagline" id="sidebarBizName">Business OS</p>
+      <p class="sidebar-tagline" id="sidebarPlan" style="font-size:11px; opacity:.8;"></p>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="customers.html">Customers</a>
+      <a href="quotes.html">Quotes</a>
+      <a href="invoices.html">Invoices</a>
+      <a href="inventory.html" class="active">Inventory</a>
+      <a href="settings.html">Settings</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </aside>
+
+    <main class="main-content">
+      <div class="topbar">
+        <div>
+          <div class="page-title">Inventory</div>
+          <p style="color: var(--muted); margin-top: 6px;">Manage your items, stock, and availability</p>
+        </div>
+        <div style="display: flex; gap: 12px;">
+          <button class="btn btn-secondary" id="printInventoryBtn">🖨️ Print List</button>
+          <button class="btn btn-primary" id="showInventoryFormBtn">+ Add Item</button>
+        </div>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <h3>Total Items</h3>
+          <p id="totalInventoryItems">0</p>
+        </div>
+        <div class="card">
+          <h3>Available</h3>
+          <p id="availableInventoryItems">0</p>
+        </div>
+        <div class="card">
+          <h3>Low Stock</h3>
+          <p id="lowStockInventoryItems">0</p>
+        </div>
+        <div class="card">
+          <h3>Out of Stock</h3>
+          <p id="outOfStockInventoryItems">0</p>
+        </div>
+      </div>
+
+      <div class="section" id="inventoryFormSection" style="display:none;">
+        <h3 style="margin-bottom:16px;">Quick Add / Edit Item</h3>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:16px;">
+          <div class="form-group">
+            <label>Item Name</label>
+            <input type="text" id="inventoryName" placeholder="Enter item name" />
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select id="inventoryCategory">
+              <option value="">Select category</option>
+              <option>Furniture</option>
+              <option>Tents</option>
+              <option>Decor</option>
+              <option>Alcohol</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Price (ZAR)</label>
+            <input type="number" id="inventoryPrice" placeholder="Enter price" />
+          </div>
+          <div class="form-group">
+            <label>Stock Quantity</label>
+            <input type="number" id="inventoryStock" placeholder="Enter quantity" />
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; margin-top: 10px;">
+          <button class="btn btn-success" id="saveInventoryBtn" type="button">Save Item</button>
+          <button class="btn btn-danger" id="cancelInventoryBtn" type="button">Cancel</button>
+        </div>
+      </div>
+
+      <div class="section">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; margin-bottom:16px;">
+          <h3 style="margin:0;">Item List</h3>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; width:100%; max-width:520px;">
+            <input type="text" id="searchInventory" placeholder="Search items..." style="flex:1; min-width:200px;" />
+            <select id="filterInventoryCategory" style="max-width:180px;">
+              <option value="All">All Categories</option>
+              <option>Furniture</option>
+              <option>Tents</option>
+              <option>Decor</option>
+              <option>Alcohol</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Item Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/inventory.js"></script>
+</body>
+</html>
